@@ -1,12 +1,27 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101014">
 <meta name="description" content="Drag to scatter the pearl-white body into particles. Reverse the motion to bring NACRE 01 back together. An interactive Three.js experience.">
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="canonical" href="https://nacre-01.laweryhan.chatgpt.site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NACRE 01">
+<meta property="og:url" content="https://nacre-01.laweryhan.chatgpt.site/">
+<meta property="og:title" content="NACRE 01 — Pearl White">
+<meta property="og:description" content="Take the hypercar apart in a sweep of particles. Drag it back together in real time.">
+<meta property="og:image" content="https://nacre-01.laweryhan.chatgpt.site/pearl-white.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="NACRE 01 dissolving into white and copper particles on a dark studio floor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NACRE 01 — Pearl White">
+<meta name="twitter:description" content="An interactive Three.js hypercar. Drag to dissolve the body into particles and bring it back together.">
+<meta name="twitter:image" content="https://nacre-01.laweryhan.chatgpt.site/pearl-white.png">
+<meta name="twitter:image:alt" content="NACRE 01 dissolving into white and copper particles on a dark studio floor.">
 <title>NACRE 01 — Electric Hypercar</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 </head>
 <body data-mode="show">
 <main id="stage">
@@ -16,8 +31,8 @@
   <header>
     <h1 aria-label="Nacre 01"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313 32" fill="none" stroke="currentColor" stroke-width="2.55">
 <title>NACRE 01</title>
-<path d="M2 31 L2 2 L42 30 L42 1 M59 31 L80 2 L101 31 M69 20.8 L91 20.8 M154 6.7 A20 16 0 1 0 154 25.3 M174 31 L174 2.4 L198 2.4 A12 8.3 0 0 1 198 19 L176 19 M195 19 L211 31 M267 2.4 L230 2.4 L230 29.6 L267 29.6 M230 15.5 L262 15.5"></path>
-<path stroke-width="1.75" d="M282 9 A8.5 10.5 0 1 1 299 9 A8.5 10.5 0 1 1 282 9 Z M304 5 L310 1.8 L310 17"></path>
+<path d="M2 31V2L42 30V1M59 31L80 2L101 31M69 20.8H91M154 6.7C142-1.8 115 0 115 16S142 34 154 25.3M174 31V2.4H198Q210 2.4 210 10.7T198 19H176M195 19L211 31M267 2.4H230V29.6H267M230 15.5H262"/>
+<path stroke-width="1.75" d="M282 9C282-1.5 299-1.5 299 9S282 19.5 282 9ZM304 5L310 1.8V17"/>
 </svg>
 </h1>
     <nav id="modes" aria-label="Collection">
@@ -26,11 +41,11 @@
       <button data-mode="power">Dynamics</button>
     </nav>
     <div class="utilities">
-      <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.3 7M4 4v6h6"></path></svg>Reset</button>
-      <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"></path></svg></button>
+      <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.3 7M4 4v6h6"/></svg>Reset</button>
+      <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
     </div>
   </header>
-  <div id="zoom" hidden>
+  <div id="zoom">
     <button aria-label="Zoom in" id="in">+</button>
     <button aria-label="Zoom out" id="out">−</button>
   </div>
@@ -38,21 +53,21 @@
   <div id="bladeHint" hidden>Drag to dissolve <span>⟶</span></div>
   <section id="cutUI" hidden aria-label="Anatomy">
     <button id="partToggle" aria-expanded="false" aria-controls="parts">
-      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h14M3 18h18"></path></svg>Components
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h14M3 18h18"/></svg>Components
     </button>
     <div id="parts" hidden></div>
     <button id="hotspot" hidden aria-label="Rear motors"><span>+</span><i>Rear motors</i></button>
   </section>
-  <aside id="note" hidden aria-live="polite">
-    <button id="dismiss" aria-label="Back to anatomy">← <span>Overview</span></button>
-    <h2 id="partTitle"></h2>
-    <p id="partData"></p>
-    <button id="inspect">Torque split <span>↗</span></button>
-    <div id="browse">
-      <button id="previous" aria-label="Previous component">←</button>
-      <button id="next" aria-label="Next component">→</button>
-    </div>
-  </aside>
+    <aside id="note" hidden aria-live="polite">
+      <button id="dismiss" aria-label="Back to anatomy">← <span>Overview</span></button>
+      <h2 id="partTitle"></h2>
+      <p id="partData"></p>
+      <button id="inspect">Torque split <span>↗</span></button>
+      <div id="browse">
+        <button id="previous" aria-label="Previous component">←</button>
+        <button id="next" aria-label="Next component">→</button>
+      </div>
+    </aside>
   <section id="performance" hidden aria-label="Dynamics">
     <div id="tabs">
       <button data-page="launch">Launch</button>
@@ -83,7 +98,7 @@
       <div id="controller">
         <label id="slideHint" for="range">Drag to dissolve</label>
         <div class="track">
-          <button id="pack" aria-label="Reassemble"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none"></circle></svg></button>
+          <button id="pack" aria-label="Reassemble"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none"/></svg></button>
           <div id="scrub">
             <input id="range" min="0" max="100" type="range" value="0" step="0.1" aria-label="Body dissolution">
           </div>
@@ -119,9 +134,7 @@
   <section id="lite" hidden>
     <p>WebGL 2 is unavailable. Browse the still views.</p>
     <div><button data-pic="front">Exterior</button><button data-pic="side">Profile</button><button data-pic="back">Rear</button><button data-pic="cutaway">Anatomy</button></div>
-    <p id="liteSpec">Concept targets · 0–100 km/h 2.4 s · Peak 1,100 kW · Top speed 350 km/h</p>
+    <p id="liteSpec"></p>
   </section>
 </main>
-<script type="module" src="/src/main.js"></script>
-</body>
-</html>
+<script src="/app.js"></script></body></html>
