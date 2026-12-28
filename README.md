@@ -5,6 +5,9 @@ electric hypercar on a dark studio floor. Drag the copper vane (or the bottom
 slider) to scatter the body into white and copper particles; reverse the
 motion to bring it back together in real time. Built with Three.js and Vite.
 
+Live demo: <https://flowinginthewind700.github.io/nacre-01/> (deployed by
+GitHub Actions on every push to `main`).
+
 Rebuilt from the original page at <https://nacre-01.laweryhan.chatgpt.site/>
 with the Craft Anything study → build → check workflow. The car body is
 modeled procedurally from scratch, so its curves are a close likeness rather
