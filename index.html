@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="Drag to scatter the pearl-white body into particles. Reverse the motion to bring NACRE 01 back together. An interactive Three.js experience.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<title>NACRE 01 — Electric Hypercar</title>
+</head>
+<body data-mode="show">
+<main id="stage">
+  <canvas id="car" tabindex="0" aria-label="Nacre 01. Drag to orbit. Drag the copper blade to dissolve the body. Arrow keys rotate, plus and minus change magnification."></canvas>
+  <div id="poster"></div>
+  <div class="veil"></div>
+  <header>
+    <h1 aria-label="Nacre 01"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313 32" fill="none" stroke="currentColor" stroke-width="2.55">
+<title>NACRE 01</title>
+<path d="M2 31 L2 2 L42 30 L42 1 M59 31 L80 2 L101 31 M69 20.8 L91 20.8 M154 6.7 A20 16 0 1 0 154 25.3 M174 31 L174 2.4 L198 2.4 A12 8.3 0 0 1 198 19 L176 19 M195 19 L211 31 M267 2.4 L230 2.4 L230 29.6 L267 29.6 M230 15.5 L262 15.5"></path>
+<path stroke-width="1.75" d="M282 9 A8.5 10.5 0 1 1 299 9 A8.5 10.5 0 1 1 282 9 Z M304 5 L310 1.8 L310 17"></path>
+</svg>
+</h1>
+    <nav id="modes" aria-label="Collection">
+      <button data-mode="show" aria-pressed="true">Exterior</button>
+      <button data-mode="cut">Anatomy</button>
+      <button data-mode="power">Dynamics</button>
+    </nav>
+    <div class="utilities">
+      <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.3 7M4 4v6h6"></path></svg>Reset</button>
+      <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"></path></svg></button>
+    </div>
+  </header>
+  <div id="zoom" hidden>
+    <button aria-label="Zoom in" id="in">+</button>
+    <button aria-label="Zoom out" id="out">−</button>
+  </div>
+  <div id="partHint" hidden></div>
+  <div id="bladeHint" hidden>Drag to dissolve <span>⟶</span></div>
+  <section id="cutUI" hidden aria-label="Anatomy">
+    <button id="partToggle" aria-expanded="false" aria-controls="parts">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h14M3 18h18"></path></svg>Components
+    </button>
+    <div id="parts" hidden></div>
+    <button id="hotspot" hidden aria-label="Rear motors"><span>+</span><i>Rear motors</i></button>
+  </section>
+  <aside id="note" hidden aria-live="polite">
+    <button id="dismiss" aria-label="Back to anatomy">← <span>Overview</span></button>
+    <h2 id="partTitle"></h2>
+    <p id="partData"></p>
+    <button id="inspect">Torque split <span>↗</span></button>
+    <div id="browse">
+      <button id="previous" aria-label="Previous component">←</button>
+      <button id="next" aria-label="Next component">→</button>
+    </div>
+  </aside>
+  <section id="performance" hidden aria-label="Dynamics">
+    <div id="tabs">
+      <button data-page="launch">Launch</button>
+      <button data-page="split">Torque</button>
+      <button data-page="aero">Aero</button>
+    </div>
+    <small class="disclosure">Concept targets · Illustrative only</small>
+    <section id="split" hidden>
+      <div id="powerData"></div>
+      <div id="torqueL" class="reading"><span>Rear left</span><strong>50</strong><em>%</em></div>
+      <div id="torqueR" class="reading"><span>Rear right</span><strong>50</strong><em>%</em></div>
+    </section>
+    <section id="launch" hidden>
+      <div class="reading" id="speed"><span>0 – 100 km/h</span><strong>0</strong><em>km/h</em></div>
+      <div id="vmax"></div>
+    </section>
+    <section id="aero" hidden>
+      <div class="reading" id="angle"><span>Twin flaps</span><strong>2</strong><em>°</em></div>
+      <p id="airInfo"></p>
+    </section>
+  </section>
+  <footer>
+    <div class="rail" id="morph">
+      <div id="edition">
+        <div id="finish">Pearl <i>White</i></div>
+        <output id="percent" for="range" hidden>0<em>%</em></output>
+      </div>
+      <div id="controller">
+        <label id="slideHint" for="range">Drag to dissolve</label>
+        <div class="track">
+          <button id="pack" aria-label="Reassemble"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none"></circle></svg></button>
+          <div id="scrub">
+            <input id="range" min="0" max="100" type="range" value="0" step="0.1" aria-label="Body dissolution">
+          </div>
+          <button id="unpack" aria-label="Dissolve completely">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><g id="constellation" fill="currentColor" stroke="none"></g></svg>
+          </button>
+        </div>
+      </div>
+      <div id="outside" class="choice">
+        <button data-view="side">Profile</button><button data-view="rear">Rear</button><button data-view="duct">Duct</button>
+        <button id="wind" aria-pressed="false" aria-label="Airflow">Airflow</button>
+      </div>
+      <div id="variants" class="choice" hidden>
+        <button id="suspend">Particles</button>
+        <button id="layers">Exploded view</button>
+      </div>
+    </div>
+    <div class="rail" id="dynamics" hidden>
+      <div id="driveLabel"></div>
+      <div id="turn" class="choice">
+        <button data-turn="left_turn">Left turn</button><button data-turn="straight">Straight</button><button data-turn="right_turn">Right turn</button>
+      </div>
+      <div id="flaps" class="choice" hidden>
+        <button data-flap="cruise">Cruise</button><button data-flap="corner">Corner</button><button data-flap="braking">Brake</button>
+      </div>
+      <div id="run" hidden>
+        <button id="go">Start</button><input type="range" id="time" step=".01" min="0" value="0" aria-label="Launch time">
+        <span id="duration"></span><output id="timer">0.00 s</output>
+      </div>
+    </div>
+  </footer>
+  <div id="announce" aria-live="polite" class="sr"></div>
+  <section id="lite" hidden>
+    <p>WebGL 2 is unavailable. Browse the still views.</p>
+    <div><button data-pic="front">Exterior</button><button data-pic="side">Profile</button><button data-pic="back">Rear</button><button data-pic="cutaway">Anatomy</button></div>
+    <p id="liteSpec">Concept targets · 0–100 km/h 2.4 s · Peak 1,100 kW · Top speed 350 km/h</p>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
